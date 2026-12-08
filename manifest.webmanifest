@@ -1,8 +1,8 @@
 {
  "name": "Geeko",
  "short_name": "Geeko",
- "start_url": "./",
- "scope": "./",
+ "start_url": "/geeko-app/",
+ "scope": "/geeko-app/",
  "display": "standalone",
  "background_color": "#121310",
  "theme_color": "#121310",
@@ -11,13 +11,21 @@
    "src": "icon-192.png",
    "sizes": "192x192",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
   },
   {
    "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
- ]
+ ],
+ "id": "/geeko-app/",
+ "description": "Geeko: DAK and SAMAKAN in one app"
 }
