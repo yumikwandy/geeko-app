@@ -3,7 +3,15 @@
 <style>html,body{margin:0;height:100%;background:#121310;color:#d8dbcf;font:15px system-ui,sans-serif}main{height:100%;display:grid;place-items:center;text-align:center}img{width:96px;height:96px;border-radius:24px}a{color:#B8D936}</style></head>
 <body><main><div><img src="icon-192.png" alt=""><p>Opening Geeko…</p><p><button id="inst" hidden style="font:600 15px system-ui;padding:12px 22px;border-radius:14px;border:0;background:#B8D936;color:#121310">Install Geeko</button></p><p><a id="go" href="https://script.google.com/a/~/macros/s/AKfycbyh3hQZRsWMfWYKRZYAZdHub3obRdB13tgZLQDgUzCtbdsLwXt17i3HjhG1o-PH3kI/exec">Tap here if it doesn't open</a></p></div></main>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'});
-var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-// In the browser: stay so Chrome can offer "Install app". Installed: jump straight into Geeko.
-if(standalone)location.replace(document.getElementById('go').href);
-var dp;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('inst');b.hidden=false;b.onclick=function(){dp.prompt();};});</script></body></html>
+var go=document.getElementById('go').href, standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+// Installed app (home-screen icon): open Geeko straight away.
+if(standalone)location.replace(go);
+else{
+  // In a browser tab: give Chrome a moment to offer "Install". If it does, show the button; otherwise open Geeko.
+  var dp=null,t=setTimeout(function(){ if(!dp&&!ios)location.replace(go); },1500);
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;clearTimeout(t);var b=document.getElementById('inst');b.hidden=false;
+    document.querySelector('main p').textContent='Install Geeko on this phone, or open it now.';document.getElementById('go').textContent='Open Geeko now';
+    b.onclick=function(){dp.prompt();dp.userChoice.then(function(){location.replace(go);});};});
+  if(ios){document.querySelector('main p').textContent='To install: tap Share, then Add to Home Screen.';document.getElementById('go').textContent='Open Geeko now';}
+}</script></body></html>
