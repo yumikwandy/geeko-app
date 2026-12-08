@@ -1,17 +1,19 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Geeko</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Geeko"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#121310">
 <style>html,body{margin:0;height:100%;background:#121310;color:#d8dbcf;font:15px system-ui,sans-serif}main{height:100%;display:grid;place-items:center;text-align:center}img{width:96px;height:96px;border-radius:24px}a{color:#B8D936}</style></head>
-<body><main><div><img src="icon-192.png" alt=""><p>Opening Geekoâ€¦</p><p><button id="inst" hidden style="font:600 15px system-ui;padding:12px 22px;border-radius:14px;border:0;background:#B8D936;color:#121310">Install Geeko</button></p><p><a id="go" href="https://script.google.com/macros/s/AKfycbyh3hQZRsWMfWYKRZYAZdHub3obRdB13tgZLQDgUzCtbdsLwXt17i3HjhG1o-PH3kI/exec">Tap here if it doesn't open</a></p></div></main>
+<body><main><div><img src="icon-192.png" alt=""><p>Opening Geeko&hellip;</p><p><button id="inst" hidden style="font:600 15px system-ui;padding:12px 22px;border-radius:14px;border:0;background:#B8D936;color:#121310">Install Geeko</button></p><p><a id="go" href="https://script.google.com/macros/s/AKfycbyh3hQZRsWMfWYKRZYAZdHub3obRdB13tgZLQDgUzCtbdsLwXt17i3HjhG1o-PH3kI/exec">Tap here if it doesn't open</a></p></div></main>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'});
 var go=document.getElementById('go').href, standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
 // Installed app (home-screen icon): open Geeko straight away.
 if(standalone)location.replace(go);
 else{
-  // In a browser tab: give Chrome a moment to offer "Install". If it does, show the button; otherwise open Geeko.
-  var dp=null,t=setTimeout(function(){ if(!dp&&!ios)location.replace(go); },1500);
-  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;clearTimeout(t);var b=document.getElementById('inst');b.hidden=false;
-    document.querySelector('main p').textContent='Install Geeko on this phone, or open it now.';document.getElementById('go').textContent='Open Geeko now';
-    b.onclick=function(){dp.prompt();dp.userChoice.then(function(){location.replace(go);});};});
-  if(ios){document.querySelector('main p').textContent='To install: tap Share, then Add to Home Screen.';document.getElementById('go').textContent='Open Geeko now';}
+  // In a browser tab (9 Dec, Yumi): never jump away, so "Add to Dock" / "Add to Home Screen" / Install keeps the Geeko icon.
+  var p=document.querySelector('main p'), a=document.getElementById('go');
+  a.textContent='Open Geeko now';
+  p.innerHTML=ios?'To install: tap Share, then Add to Home Screen.'
+    :/Macintosh/.test(navigator.userAgent)&&!/Chrome|Edg/.test(navigator.userAgent)?'To install: in Safari choose File &rsaquo; Add to Dock.'
+    :'Install Geeko, or open it now.';
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();var b=document.getElementById('inst');b.hidden=false;
+    b.onclick=function(){e.prompt();e.userChoice.then(function(){location.replace(go);});};});
 }</script></body></html>
